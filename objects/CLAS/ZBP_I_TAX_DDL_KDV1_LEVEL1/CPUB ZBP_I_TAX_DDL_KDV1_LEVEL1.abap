@@ -1,0 +1,1 @@
+CLASS zbp_i_tax_ddl_kdv1_level1 DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF yi_tax_ddl_kdv1_level1.
