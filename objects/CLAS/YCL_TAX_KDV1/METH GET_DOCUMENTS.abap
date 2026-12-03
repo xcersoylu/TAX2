@@ -61,6 +61,15 @@
        INTO CORRESPONDING FIELDS OF TABLE @et_documents_item.
       IF sy-subrc = 0.
         IF lv_dynamic_field IS NOT INITIAL.
+          TRY.
+              DATA(lv_allowed_field) =
+                cl_abap_dyn_prg=>check_whitelist_str(
+                  val       = lv_dynamic_field
+                  whitelist = 'Reference1IDByBusinessPartner,Reference2IDByBusinessPartner,Reference3IDByBusinessPartner,AssignmentReference'
+                ).
+            CATCH cx_abap_not_in_whitelist.
+              RETURN.
+          ENDTRY.
           DATA(lv_where) = |docitem~{ lv_dynamic_field } IS NOT INITIAL|.
           SORT et_documents_item BY companycode accountingdocument fiscalyear taxcode glaccount.
           SELECT docitem~* FROM @et_documents_item AS item
