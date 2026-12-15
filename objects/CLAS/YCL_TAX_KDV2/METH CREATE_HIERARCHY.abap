@@ -221,6 +221,7 @@
                 IF ls_calc-withholdingfield IS NOT INITIAL AND ls_calc-transactiontype+5(*) <> ls_document_item-dynamicvalue.
                   CONTINUE.
                 ENDIF.
+                clear ls_tree.
                 "level1
                 ls_tree-companycode                 = ls_document_item-companycode.
                 ls_tree-level1                      = ls_calc-level1.
@@ -279,7 +280,8 @@
       ENDLOOP.
     ENDLOOP.
     LOOP AT et_report_tree ASSIGNING FIELD-SYMBOL(<ls_tree>) WHERE taxbaseamountincocodecrcy < 0 OR
-                                                                   taxamountincocodecrcy < 0.
+                                                                   taxamountincocodecrcy < 0 OR
+                                                                   withholdingamount < 0.
       <ls_tree>-taxbaseamountincocodecrcy = abs( <ls_tree>-taxbaseamountincocodecrcy ).
       <ls_tree>-taxamountincocodecrcy = abs( <ls_tree>-taxamountincocodecrcy ).
       <ls_tree>-withholdingamount = abs( <ls_tree>-withholdingamount ).
