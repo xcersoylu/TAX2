@@ -40,6 +40,15 @@
       AND fiscalperiod EQ @mv_fiscalperiod
       AND isreversed = @space
       AND isreversal = @space
+    AND EXISTS (
+      SELECT companycode
+        FROM i_operationalacctgdoctaxitem
+        WHERE companycode = i_journalentry~companycode
+          AND accountingdocument = i_journalentry~accountingdocument
+          AND fiscalyear = i_journalentry~fiscalyear
+          AND taxcode IN @lr_taxcode
+          AND glaccount IN @lr_account
+    )
     INTO CORRESPONDING FIELDS OF TABLE @et_documents.
     IF sy-subrc = 0.
       SELECT bset~companycode,

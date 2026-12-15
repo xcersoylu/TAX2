@@ -150,6 +150,10 @@
                 ls_tree-withholdingamount           = ls_document_item-taxamountincocodecrcy  * ls_calc-withholdingtaxratio.
                 ls_tree-taxratio                    = ls_calc-taxratio.
                 ls_tree-notificationtype            = ls_calc-notificationtype.
+*işlem türü dolu ise satır çoklamasın diye clear ediliyor.
+                IF ls_calc-transactiontype IS NOT INITIAL.
+                  CLEAR : ls_tree-withholdingratio , ls_tree-taxratio , ls_tree-notificationtype.
+                ENDIF.
                 COLLECT ls_tree INTO et_report_tree.
                 "level2
                 ls_tree-level2      = ls_calc-level2.
@@ -228,6 +232,10 @@
                 ls_tree-withholdingamount           = ls_document_item-taxamountincocodecrcy  * ls_calc-withholdingtaxratio.
                 ls_tree-taxratio                    = ls_calc-taxratio.
                 ls_tree-notificationtype            = ls_calc-notificationtype.
+*işlem türü dolu ise satır çoklamasın diye clear ediliyor.
+                IF ls_calc-transactiontype IS NOT INITIAL.
+                  CLEAR : ls_tree-withholdingratio , ls_tree-taxratio , ls_tree-notificationtype.
+                ENDIF.
                 COLLECT ls_tree INTO et_report_tree.
                 "level2
                 ls_tree-level2      = ls_calc-level2.
@@ -269,5 +277,11 @@
           ENDIF.
         ENDLOOP.
       ENDLOOP.
+    ENDLOOP.
+    LOOP AT et_report_tree ASSIGNING FIELD-SYMBOL(<ls_tree>) WHERE taxbaseamountincocodecrcy < 0 OR
+                                                                   taxamountincocodecrcy < 0.
+      <ls_tree>-taxbaseamountincocodecrcy = abs( <ls_tree>-taxbaseamountincocodecrcy ).
+      <ls_tree>-taxamountincocodecrcy = abs( <ls_tree>-taxamountincocodecrcy ).
+      <ls_tree>-withholdingamount = abs( <ls_tree>-withholdingamount ).
     ENDLOOP.
   ENDMETHOD.

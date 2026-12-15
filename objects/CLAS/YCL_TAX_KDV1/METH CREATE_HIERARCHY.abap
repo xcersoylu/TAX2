@@ -16,12 +16,12 @@
     lt_documents_item = it_documents_item.
     SELECT lvl1~level1 , tx~level1_tx FROM ytax_t_kdv1_lvl1 AS lvl1
                                       LEFT OUTER JOIN ytax_t_level1 AS tx ON tx~level1 = lvl1~level1
-                                                                         and tx~reportname = 'KDV1'
+                                                                         AND tx~reportname = 'KDV1'
              WHERE companycode = @mv_companycode
              INTO TABLE @DATA(lt_level1).
     SELECT lvl2~level1 , lvl2~level2 , tx~level2_tx FROM ytax_t_kdv1_lvl2 AS lvl2
                                                     LEFT OUTER JOIN ytax_t_level2 AS tx ON tx~level2 = lvl2~level2
-                                                                                       and tx~reportname = 'KDV1'
+                                                                                       AND tx~reportname = 'KDV1'
              WHERE companycode = @mv_companycode
              INTO TABLE @DATA(lt_level2).
     SELECT calc~companycode,calc~level1,calc~level2,calc~transactiontype,calc~paymenttype,calc~taxcode,calc~account,calc~documenttype,
@@ -150,11 +150,17 @@
                 ls_tree-withholdingamount           = ls_document_item-taxamountincocodecrcy  * ls_calc-withholdingtaxratio.
                 ls_tree-taxratio                    = ls_calc-taxratio.
                 ls_tree-notificationtype            = ls_calc-notificationtype.
+*işlem türü dolu ise satır çoklamasın diye clear ediliyor.
+                IF ls_calc-transactiontype IS NOT INITIAL.
+                  CLEAR : ls_tree-withholdingratio , ls_tree-taxratio , ls_tree-notificationtype.
+                ENDIF.
                 COLLECT ls_tree INTO et_report_tree.
+
                 "level2
                 ls_tree-level2      = ls_calc-level2.
                 ls_tree-level2_tx   = ls_level2-level2_tx.
                 COLLECT ls_tree INTO et_report_tree.
+
                 "level3
                 ls_tree-level3 = COND #( WHEN ls_calc-transactiontype IS NOT INITIAL THEN ls_calc-transactiontype
                                          WHEN ls_calc-paymenttype IS NOT INITIAL THEN ls_calc-paymenttype
@@ -228,6 +234,10 @@
                 ls_tree-withholdingamount           = ls_document_item-taxamountincocodecrcy  * ls_calc-withholdingtaxratio.
                 ls_tree-taxratio                    = ls_calc-taxratio.
                 ls_tree-notificationtype            = ls_calc-notificationtype.
+*işlem türü dolu ise satır çoklamasın diye clear ediliyor.
+                IF ls_calc-transactiontype IS NOT INITIAL.
+                  CLEAR : ls_tree-withholdingratio , ls_tree-taxratio , ls_tree-notificationtype.
+                ENDIF.
                 COLLECT ls_tree INTO et_report_tree.
                 "level2
                 ls_tree-level2      = ls_calc-level2.
@@ -269,5 +279,11 @@
           ENDIF.
         ENDLOOP.
       ENDLOOP.
+    ENDLOOP.
+    LOOP AT et_report_tree ASSIGNING FIELD-SYMBOL(<ls_tree>) WHERE taxbaseamountincocodecrcy < 0 OR
+                                                                   taxamountincocodecrcy < 0.
+      <ls_tree>-taxbaseamountincocodecrcy = abs( <ls_tree>-taxbaseamountincocodecrcy ).
+      <ls_tree>-taxamountincocodecrcy = abs( <ls_tree>-taxamountincocodecrcy ).
+      <ls_tree>-withholdingamount = abs( <ls_tree>-withholdingamount ).
     ENDLOOP.
   ENDMETHOD.
