@@ -147,9 +147,6 @@
                 ls_tree-taxamountincocodecrcy       = ls_document_item-taxamountincocodecrcy.
                 ls_tree-companycodecurrency         = ls_document_item-companycodecurrency.
                 ls_tree-withholdingamount           = ls_document_item-taxamountincocodecrcy  * ls_calc-withholdingtaxratio.
-*                ls_tree-taxratio                    = ls_calc-taxratio.
-*                ls_tree-notificationtype            = ls_calc-notificationtype.
-*                ls_tree-withholdingratio            = ls_calc-withholdingtaxratio.
                 COLLECT ls_tree INTO et_report_tree.
 
                 "level2
@@ -163,9 +160,11 @@
                                          WHEN ls_calc-taxcode IS NOT INITIAL THEN ls_calc-taxcode
                                          ELSE 'Detay' ).
                 ls_tree-level3_tx = 'Detay'.
-                ls_tree-taxratio                    = ls_calc-taxratio.
-                ls_tree-notificationtype            = ls_calc-notificationtype.
-                ls_tree-withholdingratio            = ls_calc-withholdingtaxratio.
+                IF ls_calc-transactiontype IS INITIAL.
+                  ls_tree-taxratio                    = ls_calc-taxratio.
+                  ls_tree-notificationtype            = ls_calc-notificationtype.
+                  ls_tree-withholdingratio            = ls_calc-withholdingtaxratio.
+                ENDIF.
                 COLLECT ls_tree INTO et_report_tree.
                 APPEND VALUE #( companycode                  = ls_tree-companycode
                                 level1                       = ls_tree-level1
@@ -222,7 +221,7 @@
                 IF ls_calc-withholdingfield IS NOT INITIAL AND ls_calc-transactiontype+5(*) <> ls_document_item-dynamicvalue.
                   CONTINUE.
                 ENDIF.
-                clear ls_tree.
+                CLEAR ls_tree.
                 "level1
                 ls_tree-companycode                 = ls_document_item-companycode.
                 ls_tree-level1                      = ls_calc-level1.
@@ -231,9 +230,6 @@
                 ls_tree-taxamountincocodecrcy       = ls_document_item-taxamountincocodecrcy.
                 ls_tree-companycodecurrency         = ls_document_item-companycodecurrency.
                 ls_tree-withholdingamount           = ls_document_item-taxamountincocodecrcy  * ls_calc-withholdingtaxratio.
-*                ls_tree-taxratio                    = ls_calc-taxratio.
-*                ls_tree-notificationtype            = ls_calc-notificationtype.
-*                ls_tree-withholdingratio            = ls_calc-withholdingtaxratio.
                 COLLECT ls_tree INTO et_report_tree.
                 "level2
                 ls_tree-level2      = ls_calc-level2.
@@ -245,9 +241,11 @@
                                          WHEN ls_calc-taxcode IS NOT INITIAL THEN ls_calc-taxcode
                                          ELSE 'Detay' ).
                 ls_tree-level3_tx = COND #(  WHEN ls_calc-transactiontype_tx IS INITIAL THEN 'Detay' ELSE ls_calc-transactiontype_tx ).
-                ls_tree-taxratio                    = ls_calc-taxratio.
-                ls_tree-notificationtype            = ls_calc-notificationtype.
-                ls_tree-withholdingratio            = ls_calc-withholdingtaxratio.
+                IF ls_calc-transactiontype IS INITIAL.
+                  ls_tree-taxratio                    = ls_calc-taxratio.
+                  ls_tree-notificationtype            = ls_calc-notificationtype.
+                  ls_tree-withholdingratio            = ls_calc-withholdingtaxratio.
+                ENDIF.
                 COLLECT ls_tree INTO et_report_tree.
 
                 APPEND VALUE #( companycode                  = ls_tree-companycode
