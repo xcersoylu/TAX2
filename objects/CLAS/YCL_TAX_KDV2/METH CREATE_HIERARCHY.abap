@@ -16,10 +16,12 @@
     lt_documents_item = it_documents_item.
     SELECT lvl1~level1 , tx~level1_tx FROM ytax_t_kdv2_lvl1 AS lvl1
                                       LEFT OUTER JOIN ytax_t_level1 AS tx ON tx~level1 = lvl1~level1
+                                                                         and tx~reportname = 'KDV2'
              WHERE companycode = @mv_companycode
              INTO TABLE @DATA(lt_level1).
     SELECT lvl2~level1 , lvl2~level2 , tx~level2_tx FROM ytax_t_kdv2_lvl2 AS lvl2
                                                     LEFT OUTER JOIN ytax_t_level2 AS tx ON tx~level2 = lvl2~level2
+                                                                                       and tx~reportname = 'KDV2'
              WHERE companycode = @mv_companycode
              INTO TABLE @DATA(lt_level2).
     SELECT calc~companycode,calc~level1,calc~level2,calc~transactiontype,calc~paymenttype,calc~taxcode,calc~account,calc~documenttype,
@@ -28,6 +30,7 @@
     FROM ytax_t_kdv2_calc AS calc LEFT OUTER JOIN ytax_t_trantype AS ttype ON ttype~level1 = calc~level1
                                                                           AND ttype~level2 = calc~level2
                                                                           AND ttype~transactiontype = calc~transactiontype
+                                                                          AND ttype~reportname = 'KDV2'
                                   LEFT OUTER JOIN ytax_t_wh_ratio AS wh_ratio ON wh_ratio~companycode = calc~companycode
                                                                              AND wh_ratio~withholdingtaxcode = calc~taxcode
              WHERE calc~companycode = @mv_companycode

@@ -6,16 +6,19 @@
     DATA ls_tree TYPE ytax_s_muh_report.
     SELECT lvl1~level1 , tx~level1_tx FROM ytax_t_muh_lvl1 AS lvl1
                                       LEFT OUTER JOIN ytax_t_level1 AS tx ON tx~level1 = lvl1~level1
+                                                                         and tx~reportname = 'MUHTASAR'
              WHERE companycode = @mv_companycode
              INTO TABLE @DATA(lt_level1).
     SELECT lvl2~level1 , lvl2~level2 , tx~level2_tx FROM ytax_t_muh_lvl2 AS lvl2
                                                     LEFT OUTER JOIN ytax_t_level2 AS tx ON tx~level2 = lvl2~level2
+                                                                                       and tx~reportname = 'MUHTASAR'
              WHERE companycode = @mv_companycode
              INTO TABLE @DATA(lt_level2).
     SELECT calc~companycode,calc~level1,calc~level2,calc~transactiontype,calc~withholdingtaxtype,calc~withholdingtaxcode
     FROM ytax_t_muh_calc AS calc LEFT OUTER JOIN ytax_t_trantype AS ttype ON ttype~level1 = calc~level1
                                                                           AND ttype~level2 = calc~level2
                                                                           AND ttype~transactiontype = calc~transactiontype
+                                                                          AND ttype~reportname = 'MUHTASAR'
              WHERE calc~companycode = @mv_companycode
              INTO TABLE @DATA(lt_calc).
     SORT lt_level1 BY level1.
