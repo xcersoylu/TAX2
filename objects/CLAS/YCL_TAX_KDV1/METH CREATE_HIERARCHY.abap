@@ -143,6 +143,9 @@
                   ls_document_item-taxbaseamountincocodecrcy = abs( ls_document_item-taxbaseamountincocodecrcy ).
                   ls_document_item-taxamountincocodecrcy = abs( ls_document_item-taxamountincocodecrcy ).
                 ENDIF.
+                IF ls_calc-level2 = '0101'. "kısmi tevkifatta matrahlar hep eksi geliyordu buda toplamı etkiliyordu o yüzden abs alınıyor.
+                  ls_document_item-taxbaseamountincocodecrcy = abs( ls_document_item-taxbaseamountincocodecrcy ).
+                ENDIF.
                 "level1
                 ls_tree-companycode                 = ls_document_item-companycode.
                 ls_tree-level1                      = ls_calc-level1.
@@ -241,6 +244,13 @@
                   CONTINUE.
                 ENDIF.
                 CLEAR ls_tree.
+                IF ls_calc-transactiontype = 'KDV1_109'.
+                  ls_document_item-taxbaseamountincocodecrcy = abs( ls_document_item-taxbaseamountincocodecrcy ).
+                  ls_document_item-taxamountincocodecrcy = abs( ls_document_item-taxamountincocodecrcy ).
+                ENDIF.
+                IF ls_calc-level2 = '0101'. "kısmi tevkifatta matrahlar hep eksi geliyordu buda toplamı etkiliyordu o yüzden abs alınıyor.
+                  ls_document_item-taxbaseamountincocodecrcy = abs( ls_document_item-taxbaseamountincocodecrcy ).
+                ENDIF.
                 "level1
                 ls_tree-companycode                 = ls_document_item-companycode.
                 ls_tree-level1                      = ls_calc-level1.

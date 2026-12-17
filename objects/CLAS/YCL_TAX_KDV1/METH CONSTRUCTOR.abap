@@ -8,4 +8,5 @@
     IF mv_datefield IS INITIAL.
       mv_datefield = 'PostingDate'.
     ENDIF.
+    TRANSLATE mv_datefield TO UPPER CASE.
   ENDMETHOD.

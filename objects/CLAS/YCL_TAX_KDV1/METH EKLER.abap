@@ -52,13 +52,13 @@
                                                                   AND i_journalentryitem~financialaccounttype = 'K'
                                         LEFT OUTER JOIN i_customer ON i_customer~customer = i_journalentryitem~customer
                                                                   AND i_journalentryitem~financialaccounttype = 'D'
-  LEFT OUTER JOIN i_businesspartnertaxnumber AS supplier_tax
-    ON supplier_tax~businesspartner = i_journalentryitem~supplier
-   AND supplier_tax~bptaxtype = '9TR3'
+                                        LEFT OUTER JOIN i_businesspartnertaxnumber AS supplier_tax
+                                                     ON supplier_tax~businesspartner = i_journalentryitem~supplier
+                                                    AND supplier_tax~bptaxtype = '9TR3'
 
-  LEFT OUTER JOIN i_businesspartnertaxnumber AS customer_tax
-    ON customer_tax~businesspartner = i_journalentryitem~customer
-   AND customer_tax~bptaxtype = '9TR3'
+                                        LEFT OUTER JOIN i_businesspartnertaxnumber AS customer_tax
+                                                     ON customer_tax~businesspartner = i_journalentryitem~customer
+                                                    AND customer_tax~bptaxtype = '9TR3'
     WHERE i_journalentryitem~financialaccounttype IN ( 'D','K' )
     ORDER BY i_journalentryitem~companycode ,
              i_journalentryitem~accountingdocument,
@@ -86,7 +86,8 @@
                                                                vergi_kimlik_no = COND #( WHEN get_kimlik_turu( CONV #( ls_ekler-taxnumber ) ) = 'VERGI_KIMLIK_NO' THEN ls_ekler-taxnumber )
                                                                adi_soyadi = ls_ekler-businesspartnername      )
                      fatura_ve_benzeri_belge = VALUE #(  tur = ls_invoicetype-einvoice_type
-                                                         tarih = ls_report_detail-postingdate
+                                                         tarih = COND #( WHEN mv_datefield = 'POSTINGDATE' THEN |{ ls_report_detail-postingdate DATE = ISO }|
+                                                                                                           ELSE |{ ls_report_detail-documentdate DATE = ISO }| )
                                                          seri_sira_no = ls_invoicetype-documentreferenceid )
                      kdv_haric_islem_tutari  = abs( ls_report_detail-taxbaseamountincocodecrcy )
                      kdv_orani               = ls_report_detail-taxcoderatio / 100
@@ -108,7 +109,8 @@
                                                                vergi_kimlik_no = COND #( WHEN get_kimlik_turu( CONV #( ls_ekler-taxnumber ) ) = 'VERGI_KIMLIK_NO' THEN ls_ekler-taxnumber )
                                                                adi_soyadi = ls_ekler-businesspartnername      )
                      fatura_ve_benzeri_belge = VALUE #(  tur = ls_invoicetype-einvoice_type
-                                                         tarih = ls_report_detail-postingdate
+                                                         tarih = COND #( WHEN mv_datefield = 'POSTINGDATE' THEN |{ ls_report_detail-postingdate DATE = ISO }|
+                                                                                                           ELSE |{ ls_report_detail-documentdate DATE = ISO }| )
                                                          seri_sira_no = ls_invoicetype-documentreferenceid )
                      kdv_haric_islem_tutari  = abs( ls_report_detail-taxbaseamountincocodecrcy )
                      kdv_orani               = ls_report_detail-taxcoderatio / 100 ) TO cs_json-ekler-istege_bagli_tam_tevkifat.
@@ -133,11 +135,13 @@
                                                                 kimlik_no = ls_ekler-taxnumber )
                                               ad_soyad_unvan = ls_ekler-businesspartnername )
                      fatura_ve_benzeri_belge = VALUE #(  tur = ls_invoicetype-einvoice_type
-                                                         tarih = ls_report_detail-postingdate
+                                                         tarih = COND #( WHEN mv_datefield = 'POSTINGDATE' THEN |{ ls_report_detail-postingdate DATE = ISO }|
+                                                                                                           ELSE |{ ls_report_detail-documentdate DATE = ISO }| )
                                                          seri_sira_no = ls_invoicetype-documentreferenceid )
                      degersiz_hale_gelen_alacak = VALUE #( tutar = abs( ls_report_detail-taxbaseamountincocodecrcy )
                                                            kdv = abs( ls_report_detail-taxamountincocodecrcy )
-                                                           tarih = ls_report_detail-postingdate )
+                                                           tarih = COND #( WHEN mv_datefield = 'POSTINGDATE' THEN |{ ls_report_detail-postingdate DATE = ISO }|
+                                                                                                           ELSE |{ ls_report_detail-documentdate DATE = ISO }| ) )
   ) TO cs_json-ekler-kdv111.
             CLEAR : ls_ekler , ls_invoicetype.
           ENDLOOP.
