@@ -65,5 +65,6 @@ authorization dependent by _Level1
       Debitcreditcode  = debitcreditcode;
       Withholdingfield = withholdingfield;
       Notificationtype = notificationtype;
+      Collect          = collect;
     }
 }

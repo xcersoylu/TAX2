@@ -7,9 +7,9 @@
     "DDLXNAME":"YMD_TAX_DDL_KDV1_CALCULATION",
     "VERSION":"A",
     "CHANGED_BY":"SAP_CUSTOMER",
-    "CHANGED_ON":"2026-11-19",
-    "CHANGED_AT":"13:16:42",
-    "UUID":"FA163EBBCF7E1FE1B9836EB0D6552CB9",
+    "CHANGED_ON":"2026-12-16",
+    "CHANGED_AT":"12:02:41",
+    "UUID":"FA163EBBCF7E1FE1BEA912F3BA3C2D5D",
     "ABAP_LANGUAGE_VERSION":"5"
    }
   ]
@@ -34,7 +34,7 @@
     "DDLXNAME":"YMD_TAX_DDL_KDV1_CALCULATION",
     "VERSION":"A",
     "UUID":"",
-    "SOURCE":"@Metadata.layer: #CORE\r\n@UI.headerInfo: {\r\n    typeName: 'KDV1 Hesaplama',\r\n    typeNamePlural: 'KDV1 Hesaplama Tanımları',\r\n    title: {\r\n        type: #STANDARD,\r\n        value: 'Level2'\r\n    },\r\n    description: {\r\n        type: #STANDARD,\r\n        value: 'Level2Text'\r\n    }\r\n}\r\n\r\nannotate entity YC_TAX_DDL_KDV1_CALCULATION with\r\n{\r\n  @UI.facet: [\r\n      {\r\n          id: 'Calculation',\r\n          purpose: #STANDARD,\r\n          type: #IDENTIFICATION_REFERENCE,\r\n          label: 'Hesaplama Bilgileri',\r\n          position: 10\r\n      }\r\n  ]\r\n\r\n  @UI.lineItem: [{ position: 10, label: 'Şirket Kodu' }]\r\n  @UI.identification: [{ position: 10, label: 'Şirket Kodu' }]\r\n  @Consumption.valueHelpDefinition: [ { entity: { name: 'I_CompanyCodeVH', element: 'CompanyCode' }}]\r\n  Companycode;\r\n\r\n  @UI.lineItem: [{ position: 20, label: 'Seviye 1' }]\r\n  @UI.identification: [{ position: 20, label: 'Seviye 1' }]\r\n  Level1;\r\n\r\n  @UI.lineItem: [{ position: 30, label: 'Seviye 2' }]\r\n  @UI.identification: [{ position: 30, label: 'Seviye 2' }]\r\n  Level2;\r\n\r\n  @UI.lineItem: [{ position: 40, label: 'İşlem Türü' }]\r\n  @UI.identification: [{ position: 40, label: 'İşlem Türü' }]\r\n  @Consumption.valueHelpDefinition: [\r\n   {\r\n     entity: {\r\n      name: 'YVH_TAX_KDV1_TRANSACTIONTYPE',\r\n      element: 'Transactiontype'\r\n     },\r\n     additionalBinding: [\r\n       {\r\n         localElement: 'Level1',\r\n         element: 'Level1',\r\n         usage: #FILTER\r\n       },\r\n       {\r\n         localElement: 'Level2',\r\n         element: 'Level2',\r\n         usage: #FILTER\r\n       }\r\n     ]\r\n   }\r\n  ]\r\n  Transactiontype;\r\n\r\n  @UI.lineItem: [{ position: 50, label: 'Ödeme Türü' }]\r\n  @UI.identification: [{ position: 50, label: 'Ödeme Türü' }]\r\n  Paymenttype;\r\n\r\n  @UI.lineItem: [{ position: 60, label: 'Vergi Kodu' }]\r\n  @UI.identification: [{ position: 60, label: 'Vergi Kodu' }]\r\n  @Consumption.valueHelpDefinition: [ { entity: { name: 'I_TaxCodeStdVH', element: 'TaxCode' }}]\r\n  Taxcode;\r\n\r\n  @UI.lineItem: [{ position: 70, label: 'Hesap' }]\r\n  @UI.identification: [{ position: 70, label: 'Hesap' }]\r\n  @Consumption.valueHelpDefinition: [ { entity: { name: 'I_GLAccountStdVH', element: 'GLAccount' }}]\r\n  Account;\r\n\r\n  @UI.lineItem: [{ position: 80, label: 'Belge Türü' }]\r\n  @UI.identification: [{ position: 80, label: 'Belge Türü' }]\r\n  @Consumption.valueHelpDefinition: [ { entity: { name: 'YVH_TAX_ACCOUNTINGDOCUMENTTYPE', element: 'AccountingDocumentType' }}]\r\n  Documenttype;\r\n\r\n  @UI.lineItem: [{ position: 90, label: 'Koşul Türü' }]\r\n  @UI.identification: [{ position: 90, label: 'Koşul Türü' }]\r\n  Conditiontype;\r\n\r\n  @UI.lineItem: [{ position: 100, label: 'Borç/Alacak Göstergesi' }]\r\n  @UI.identification: [{ position: 100, label: 'Borç/Alacak Göstergesi' }]\r\n  Debitcreditcode;\r\n\r\n  @UI.lineItem: [{ position: 110, label: 'Tevkifat Alanı' }]\r\n  @UI.identification: [{ position: 110, label: 'Tevkifat Alanı' }]\r\n  Withholdingfield;\r\n\r\n  @UI.lineItem: [{ position: 120, label: 'Bildirim Türü' }]\r\n  @UI.identification: [{ position: 120, label: 'Bildirim Türü' }]\r\n  Notificationtype;\r\n\r\n}"
+    "SOURCE":"@Metadata.layer: #CORE\r\n@UI.headerInfo: {\r\n    typeName: 'KDV1 Hesaplama',\r\n    typeNamePlural: 'KDV1 Hesaplama Tanımları',\r\n    title: {\r\n        type: #STANDARD,\r\n        value: 'Level2'\r\n    },\r\n    description: {\r\n        type: #STANDARD,\r\n        value: 'Level2Text'\r\n    }\r\n}\r\n\r\nannotate entity YC_TAX_DDL_KDV1_CALCULATION with\r\n{\r\n  @UI.facet: [\r\n      {\r\n          id: 'Calculation',\r\n          purpose: #STANDARD,\r\n          type: #IDENTIFICATION_REFERENCE,\r\n          label: 'Hesaplama Bilgileri',\r\n          position: 10\r\n      }\r\n  ]\r\n\r\n  @UI.lineItem: [{ position: 10, label: 'Şirket Kodu' }]\r\n  @UI.identification: [{ position: 10, label: 'Şirket Kodu' }]\r\n  @Consumption.valueHelpDefinition: [ { entity: { name: 'I_CompanyCodeVH', element: 'CompanyCode' }}]\r\n  Companycode;\r\n\r\n  @UI.lineItem: [{ position: 20, label: 'Seviye 1' }]\r\n  @UI.identification: [{ position: 20, label: 'Seviye 1' }]\r\n  Level1;\r\n\r\n  @UI.lineItem: [{ position: 30, label: 'Seviye 2' }]\r\n  @UI.identification: [{ position: 30, label: 'Seviye 2' }]\r\n  Level2;\r\n\r\n  @UI.lineItem: [{ position: 40, label: 'İşlem Türü' }]\r\n  @UI.identification: [{ position: 40, label: 'İşlem Türü' }]\r\n  @Consumption.valueHelpDefinition: [\r\n   {\r\n     entity: {\r\n      name: 'YVH_TAX_KDV1_TRANSACTIONTYPE',\r\n      element: 'Transactiontype'\r\n     },\r\n     additionalBinding: [\r\n       {\r\n         localElement: 'Level1',\r\n         element: 'Level1',\r\n         usage: #FILTER\r\n       },\r\n       {\r\n         localElement: 'Level2',\r\n         element: 'Level2',\r\n         usage: #FILTER\r\n       }\r\n     ]\r\n   }\r\n  ]\r\n  Transactiontype;\r\n\r\n  @UI.lineItem: [{ position: 50, label: 'Ödeme Türü' }]\r\n  @UI.identification: [{ position: 50, label: 'Ödeme Türü' }]\r\n  Paymenttype;\r\n\r\n  @UI.lineItem: [{ position: 60, label: 'Vergi Kodu' }]\r\n  @UI.identification: [{ position: 60, label: 'Vergi Kodu' }]\r\n  @Consumption.valueHelpDefinition: [ { entity: { name: 'I_TaxCodeStdVH', element: 'TaxCode' }}]\r\n  Taxcode;\r\n\r\n  @UI.lineItem: [{ position: 70, label: 'Hesap' }]\r\n  @UI.identification: [{ position: 70, label: 'Hesap' }]\r\n  @Consumption.valueHelpDefinition: [ { entity: { name: 'I_GLAccountStdVH', element: 'GLAccount' }}]\r\n  Account;\r\n\r\n  @UI.lineItem: [{ position: 80, label: 'Belge Türü' }]\r\n  @UI.identification: [{ position: 80, label: 'Belge Türü' }]\r\n  @Consumption.valueHelpDefinition: [ { entity: { name: 'YVH_TAX_ACCOUNTINGDOCUMENTTYPE', element: 'AccountingDocumentType' }}]\r\n  Documenttype;\r\n\r\n  @UI.lineItem: [{ position: 90, label: 'Koşul Türü' }]\r\n  @UI.identification: [{ position: 90, label: 'Koşul Türü' }]\r\n  Conditiontype;\r\n\r\n  @UI.lineItem: [{ position: 100, label: 'Borç/Alacak Göstergesi' }]\r\n  @UI.identification: [{ position: 100, label: 'Borç/Alacak Göstergesi' }]\r\n  Debitcreditcode;\r\n\r\n  @UI.lineItem: [{ position: 110, label: 'Tevkifat Alanı' }]\r\n  @UI.identification: [{ position: 110, label: 'Tevkifat Alanı' }]\r\n  Withholdingfield;\r\n\r\n  @UI.lineItem: [{ position: 120, label: 'Bildirim Türü' }]\r\n  @UI.identification: [{ position: 120, label: 'Bildirim Türü' }]\r\n  Notificationtype;\r\n\r\n  @UI.lineItem: [{ position: 130, label: 'Kümüle Et' }]\r\n  @UI.identification: [{ position: 130, label: 'Kümüle Et' }]\r\n  Collect;  \r\n\r\n}"
    }
   ]
  },
@@ -125,6 +125,34 @@
     "NAME":"UI.LINEITEM$1$.POSITION",
     "ELEMENT_TYPE":"S",
     "VALUE":"70"
+   },
+   {
+    "DDLXNAME":"YMD_TAX_DDL_KDV1_CALCULATION",
+    "ELEMENT":"COLLECT",
+    "NAME":"UI.IDENTIFICATION$1$.LABEL",
+    "ELEMENT_TYPE":"S",
+    "VALUE":"'Kümüle Et'"
+   },
+   {
+    "DDLXNAME":"YMD_TAX_DDL_KDV1_CALCULATION",
+    "ELEMENT":"COLLECT",
+    "NAME":"UI.IDENTIFICATION$1$.POSITION",
+    "ELEMENT_TYPE":"S",
+    "VALUE":"130"
+   },
+   {
+    "DDLXNAME":"YMD_TAX_DDL_KDV1_CALCULATION",
+    "ELEMENT":"COLLECT",
+    "NAME":"UI.LINEITEM$1$.LABEL",
+    "ELEMENT_TYPE":"S",
+    "VALUE":"'Kümüle Et'"
+   },
+   {
+    "DDLXNAME":"YMD_TAX_DDL_KDV1_CALCULATION",
+    "ELEMENT":"COLLECT",
+    "NAME":"UI.LINEITEM$1$.POSITION",
+    "ELEMENT_TYPE":"S",
+    "VALUE":"130"
    },
    {
     "DDLXNAME":"YMD_TAX_DDL_KDV1_CALCULATION",
@@ -604,6 +632,20 @@
    {
     "DDLXNAME":"YMD_TAX_DDL_KDV1_CALCULATION",
     "DDLANGUAGE":"T",
+    "ELEMENT":"COLLECT",
+    "NAME":"UI.IDENTIFICATION$1$.LABEL",
+    "TEXT":"Kümüle Et"
+   },
+   {
+    "DDLXNAME":"YMD_TAX_DDL_KDV1_CALCULATION",
+    "DDLANGUAGE":"T",
+    "ELEMENT":"COLLECT",
+    "NAME":"UI.LINEITEM$1$.LABEL",
+    "TEXT":"Kümüle Et"
+   },
+   {
+    "DDLXNAME":"YMD_TAX_DDL_KDV1_CALCULATION",
+    "DDLANGUAGE":"T",
     "ELEMENT":"COMPANYCODE",
     "NAME":"UI.FACET$1$.LABEL",
     "TEXT":"Hesaplama Bilgileri"
@@ -773,8 +815,8 @@
     "EXTENDED_ARTIFACT":"YC_TAX_DDL_KDV1_CALCULATION",
     "VARIANT":"",
     "LAYER":1500,
-    "DT_UUID":"FA163EBBCF7E1FE1B9836EB0D6552CB9",
-    "RT_HASH":"70C6E5D55830A59CD06E0E6372CEB2DA3DDB937D",
+    "DT_UUID":"FA163EBBCF7E1FE1BEA912F3BA3C2D5D",
+    "RT_HASH":"1294F50E7104500584BE373D77B8DE08213D55B4",
     "GEN_VERSION":"0",
     "TYPE":"0"
    }

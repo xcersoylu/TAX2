@@ -19,9 +19,28 @@
            CASE WHEN i_journalentryitem~financialaccounttype = 'K' THEN i_supplier~businesspartnername1
                 WHEN i_journalentryitem~financialaccounttype = 'D' THEN i_customer~businesspartnername1
            END AS businesspartnername,
-           CASE WHEN i_journalentryitem~financialaccounttype = 'K' THEN i_supplier~taxnumber2
-                WHEN i_journalentryitem~financialaccounttype = 'D' THEN i_customer~taxnumber2
-           END AS taxnumber,
+*           CASE WHEN i_journalentryitem~financialaccounttype = 'K' THEN i_supplier~taxnumber2
+*                WHEN i_journalentryitem~financialaccounttype = 'D' THEN i_customer~taxnumber2
+*           END AS taxnumber,
+       CASE
+         WHEN i_journalentryitem~financialaccounttype = 'K' THEN
+           CASE
+             WHEN i_supplier~taxnumber2 <> @space
+               THEN i_supplier~taxnumber2
+             WHEN supplier_tax~bptaxlongnumber <> @space
+               THEN supplier_tax~bptaxlongnumber
+             ELSE supplier_tax~bptaxnumber
+           END
+
+         WHEN i_journalentryitem~financialaccounttype = 'D' THEN
+           CASE
+             WHEN i_customer~taxnumber2 <> @space
+               THEN i_customer~taxnumber2
+             WHEN customer_tax~bptaxlongnumber <> @space
+               THEN customer_tax~bptaxlongnumber
+             ELSE customer_tax~bptaxnumber
+           END
+       END AS taxnumber,
            i_journalentry~documentreferenceid
     FROM @lt_withholding AS withholding INNER JOIN i_journalentryitem ON i_journalentryitem~companycode = withholding~companycode
                                                                      AND i_journalentryitem~accountingdocument = withholding~accountingdocument
@@ -31,8 +50,15 @@
                                                                      AND i_journalentry~fiscalyear = withholding~fiscalyear
                                         LEFT OUTER JOIN i_supplier ON i_supplier~supplier = i_journalentryitem~supplier
                                                                   AND i_journalentryitem~financialaccounttype = 'K'
-                                        LEFT OUTER JOIN i_customer ON i_supplier~customer = i_journalentryitem~customer
+                                        LEFT OUTER JOIN i_customer ON i_customer~customer = i_journalentryitem~customer
                                                                   AND i_journalentryitem~financialaccounttype = 'D'
+  LEFT OUTER JOIN i_businesspartnertaxnumber AS supplier_tax
+    ON supplier_tax~businesspartner = i_journalentryitem~supplier
+   AND supplier_tax~bptaxtype = '9TR3'
+
+  LEFT OUTER JOIN i_businesspartnertaxnumber AS customer_tax
+    ON customer_tax~businesspartner = i_journalentryitem~customer
+   AND customer_tax~bptaxtype = '9TR3'
     WHERE i_journalentryitem~financialaccounttype IN ( 'D','K' )
     ORDER BY i_journalentryitem~companycode ,
              i_journalentryitem~accountingdocument,
@@ -56,15 +82,16 @@
                                                                          accountingdocument = ls_report_detail-accountingdocument
                                                                          fiscalyear = ls_report_detail-fiscalyear BINARY SEARCH.
             APPEND VALUE #( islem_turu              = ls_report_detail-level3
-                            alici                   = VALUE #( tc_kimlik_no = ls_ekler-taxnumber
-                                                               vergi_kimlik_no = ls_ekler-taxnumber
+                            alici                   = VALUE #( tc_kimlik_no = COND #( WHEN get_kimlik_turu( CONV #( ls_ekler-taxnumber ) ) = 'TC_KIMLIK_NO' THEN ls_ekler-taxnumber )
+                                                               vergi_kimlik_no = COND #( WHEN get_kimlik_turu( CONV #( ls_ekler-taxnumber ) ) = 'VERGI_KIMLIK_NO' THEN ls_ekler-taxnumber )
                                                                adi_soyadi = ls_ekler-businesspartnername      )
                      fatura_ve_benzeri_belge = VALUE #(  tur = ls_invoicetype-einvoice_type
-                                                         tarih = ''
+                                                         tarih = ls_report_detail-postingdate
                                                          seri_sira_no = ls_invoicetype-documentreferenceid )
-                     kdv_haric_islem_tutari  = ls_report_detail-taxbaseamountincocodecrcy
-                     kdv_orani               = ls_report_detail-taxcoderatio
+                     kdv_haric_islem_tutari  = abs( ls_report_detail-taxbaseamountincocodecrcy )
+                     kdv_orani               = ls_report_detail-taxcoderatio / 100
                      tevkifat_orani          = ls_report_detail-withholdingratio ) TO cs_json-ekler-kismi_tevkifat.
+            CLEAR : ls_ekler , ls_invoicetype.
           ENDLOOP.
         WHEN '0102'. "isteğe bağlı tam tevkifat
           LOOP AT lt_report_detail INTO ls_report_detail WHERE level1 = ls_report_tree-level1
@@ -77,14 +104,15 @@
                                                                          accountingdocument = ls_report_detail-accountingdocument
                                                                          fiscalyear = ls_report_detail-fiscalyear BINARY SEARCH.
             APPEND VALUE #( islem_turu              = ls_report_detail-level3
-                            alici                   = VALUE #( tc_kimlik_no = ls_ekler-taxnumber
-                                                               vergi_kimlik_no = ls_ekler-taxnumber
+                            alici                   = VALUE #( tc_kimlik_no = COND #( WHEN get_kimlik_turu( CONV #( ls_ekler-taxnumber ) ) = 'TC_KIMLIK_NO' THEN ls_ekler-taxnumber )
+                                                               vergi_kimlik_no = COND #( WHEN get_kimlik_turu( CONV #( ls_ekler-taxnumber ) ) = 'VERGI_KIMLIK_NO' THEN ls_ekler-taxnumber )
                                                                adi_soyadi = ls_ekler-businesspartnername      )
                      fatura_ve_benzeri_belge = VALUE #(  tur = ls_invoicetype-einvoice_type
-                                                         tarih = ''
+                                                         tarih = ls_report_detail-postingdate
                                                          seri_sira_no = ls_invoicetype-documentreferenceid )
-                     kdv_haric_islem_tutari  = ls_report_detail-taxbaseamountincocodecrcy
-                     kdv_orani               = ls_report_detail-taxcoderatio ) TO cs_json-ekler-istege_bagli_tam_tevkifat.
+                     kdv_haric_islem_tutari  = abs( ls_report_detail-taxbaseamountincocodecrcy )
+                     kdv_orani               = ls_report_detail-taxcoderatio / 100 ) TO cs_json-ekler-istege_bagli_tam_tevkifat.
+            CLEAR : ls_ekler , ls_invoicetype.
           ENDLOOP.
         WHEN '0103'. "KDV 107
           APPEND VALUE #( duzenlenme_tarihi = VALUE #( duzenlenen_ay  = get_month( mv_fiscalperiod )
@@ -105,12 +133,13 @@
                                                                 kimlik_no = ls_ekler-taxnumber )
                                               ad_soyad_unvan = ls_ekler-businesspartnername )
                      fatura_ve_benzeri_belge = VALUE #(  tur = ls_invoicetype-einvoice_type
-                                                         tarih = ''
+                                                         tarih = ls_report_detail-postingdate
                                                          seri_sira_no = ls_invoicetype-documentreferenceid )
-                     degersiz_hale_gelen_alacak = VALUE #( tutar = ls_report_detail-taxbaseamountincocodecrcy
-                                                           kdv = ls_report_detail-taxamountincocodecrcy
-                                                           tarih = '' )
+                     degersiz_hale_gelen_alacak = VALUE #( tutar = abs( ls_report_detail-taxbaseamountincocodecrcy )
+                                                           kdv = abs( ls_report_detail-taxamountincocodecrcy )
+                                                           tarih = ls_report_detail-postingdate )
   ) TO cs_json-ekler-kdv111.
+            CLEAR : ls_ekler , ls_invoicetype.
           ENDLOOP.
         WHEN '0105'. "Tam ve kısmi istisna "Şuan kullanılmıyor
         WHEN '0106'. "KDV 13/f "Şuan kullanılmıyor

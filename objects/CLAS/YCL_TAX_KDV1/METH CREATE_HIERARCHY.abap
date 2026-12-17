@@ -26,7 +26,7 @@
              INTO TABLE @DATA(lt_level2).
     SELECT calc~companycode,calc~level1,calc~level2,calc~transactiontype,calc~paymenttype,calc~taxcode,calc~account,calc~documenttype,
            calc~conditiontype,calc~debitcreditcode,calc~withholdingfield ,ttype~transactiontype_tx , wh_ratio~taxratio,wh_ratio~withholdingtaxratio,
-           calc~notificationtype
+           calc~notificationtype,calc~collect
     FROM ytax_t_kdv1_calc AS calc LEFT OUTER JOIN ytax_t_trantype AS ttype ON ttype~level1 = calc~level1
                                                                           AND ttype~level2 = calc~level2
                                                                           AND ttype~transactiontype = calc~transactiontype
@@ -139,19 +139,33 @@
                   CONTINUE.
                 ENDIF.
                 CLEAR ls_tree.
+                IF ls_calc-transactiontype = 'KDV1_109'.
+                  ls_document_item-taxbaseamountincocodecrcy = abs( ls_document_item-taxbaseamountincocodecrcy ).
+                  ls_document_item-taxamountincocodecrcy = abs( ls_document_item-taxamountincocodecrcy ).
+                ENDIF.
                 "level1
                 ls_tree-companycode                 = ls_document_item-companycode.
                 ls_tree-level1                      = ls_calc-level1.
                 ls_tree-level1_tx                   = ls_level1-level1_tx.
-                ls_tree-taxbaseamountincocodecrcy   = ls_document_item-taxbaseamountincocodecrcy.
-                ls_tree-taxamountincocodecrcy       = ls_document_item-taxamountincocodecrcy.
-                ls_tree-companycodecurrency         = ls_document_item-companycodecurrency.
-                ls_tree-withholdingamount           = ls_document_item-taxamountincocodecrcy  * ls_calc-withholdingtaxratio.
+                IF ls_calc-level2 <> '0203'. "indirilecek KDV bu seviye 1 toplamına dahil edilmeeyecek.
+                  ls_tree-taxbaseamountincocodecrcy   = ls_document_item-taxbaseamountincocodecrcy.
+                  ls_tree-taxamountincocodecrcy       = ls_document_item-taxamountincocodecrcy.
+                  ls_tree-companycodecurrency         = ls_document_item-companycodecurrency.
+*                ls_tree-withholdingamount           = ls_document_item-taxamountincocodecrcy  * ls_calc-withholdingtaxratio.
+                  ls_tree-withholdingamount           = ls_document_item-taxamountincocodecrcy.
+                ENDIF.
                 COLLECT ls_tree INTO et_report_tree.
 
                 "level2
                 ls_tree-level2      = ls_calc-level2.
                 ls_tree-level2_tx   = ls_level2-level2_tx.
+                IF ls_calc-level2 = '0203'.
+                  ls_tree-taxbaseamountincocodecrcy   = ls_document_item-taxbaseamountincocodecrcy.
+                  ls_tree-taxamountincocodecrcy       = ls_document_item-taxamountincocodecrcy.
+                  ls_tree-companycodecurrency         = ls_document_item-companycodecurrency.
+*                ls_tree-withholdingamount           = ls_document_item-taxamountincocodecrcy  * ls_calc-withholdingtaxratio.
+                  ls_tree-withholdingamount           = ls_document_item-taxamountincocodecrcy.
+                ENDIF.
                 COLLECT ls_tree INTO et_report_tree.
 
                 "level3
@@ -160,7 +174,7 @@
                                          WHEN ls_calc-taxcode IS NOT INITIAL THEN ls_calc-taxcode
                                          ELSE 'Detay' ).
                 ls_tree-level3_tx = 'Detay'.
-                IF ls_calc-transactiontype IS INITIAL.
+                IF ls_calc-collect IS INITIAL.
                   ls_tree-taxratio                    = ls_calc-taxratio.
                   ls_tree-notificationtype            = ls_calc-notificationtype.
                   ls_tree-withholdingratio            = ls_calc-withholdingtaxratio.
@@ -241,7 +255,7 @@
                                          WHEN ls_calc-taxcode IS NOT INITIAL THEN ls_calc-taxcode
                                          ELSE 'Detay' ).
                 ls_tree-level3_tx = COND #(  WHEN ls_calc-transactiontype_tx IS INITIAL THEN 'Detay' ELSE ls_calc-transactiontype_tx ).
-                IF ls_calc-transactiontype IS INITIAL.
+                IF ls_calc-collect IS INITIAL.
                   ls_tree-taxratio                    = ls_calc-taxratio.
                   ls_tree-notificationtype            = ls_calc-notificationtype.
                   ls_tree-withholdingratio            = ls_calc-withholdingtaxratio.
@@ -283,5 +297,29 @@
       <ls_tree>-taxbaseamountincocodecrcy = abs( <ls_tree>-taxbaseamountincocodecrcy ).
       <ls_tree>-taxamountincocodecrcy = abs( <ls_tree>-taxamountincocodecrcy ).
       <ls_tree>-withholdingamount = abs( <ls_tree>-withholdingamount ).
+    ENDLOOP.
+*tevkifat uygulanmayanlardan Özel matrahı ineceğiz  0501 den 0502 çıkarılacak.
+    LOOP AT et_report_tree ASSIGNING <ls_tree> WHERE level1 = '05'
+                                                 AND level2 = '0501'.
+      IF <ls_tree>-level3 IS INITIAL.
+        READ TABLE et_report_tree INTO DATA(ls_0502_level2) WITH KEY level1 = '05'
+                                                                     level2 = '0502'
+                                                                     level3 = ''.
+        IF sy-subrc = 0. "level2 düzeyi
+          <ls_tree>-taxbaseamountincocodecrcy -= ls_0502_level2-taxbaseamountincocodecrcy.
+          <ls_tree>-taxamountincocodecrcy -= ls_0502_level2-taxamountincocodecrcy.
+          <ls_tree>-withholdingamount -= ls_0502_level2-withholdingamount.
+        ENDIF.
+      ELSE. "level3 düzeyinde de aynı oranlı olanlar aynı oranlı olanlardan çıkarılıyor.
+        LOOP AT et_report_tree INTO DATA(ls_0502_level3) WHERE level1 = '05'
+                                                           AND level2 = '0502'
+                                                           AND level3 IS NOT INITIAL.
+          IF ls_0502_level3-taxratio = <ls_tree>-taxratio.
+            <ls_tree>-taxbaseamountincocodecrcy -= ls_0502_level3-taxbaseamountincocodecrcy.
+            <ls_tree>-taxamountincocodecrcy -= ls_0502_level3-taxamountincocodecrcy.
+            <ls_tree>-withholdingamount -= ls_0502_level3-withholdingamount.
+          ENDIF.
+        ENDLOOP.
+      ENDIF.
     ENDLOOP.
   ENDMETHOD.

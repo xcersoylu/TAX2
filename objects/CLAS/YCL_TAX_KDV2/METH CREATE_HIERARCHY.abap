@@ -146,7 +146,8 @@
                 ls_tree-taxbaseamountincocodecrcy   = ls_document_item-taxbaseamountincocodecrcy.
                 ls_tree-taxamountincocodecrcy       = ls_document_item-taxamountincocodecrcy.
                 ls_tree-companycodecurrency         = ls_document_item-companycodecurrency.
-                ls_tree-withholdingamount           = ls_document_item-taxamountincocodecrcy  * ls_calc-withholdingtaxratio.
+*                ls_tree-withholdingamount           = ls_document_item-taxamountincocodecrcy  * ls_calc-withholdingtaxratio.
+                ls_tree-withholdingamount           = ls_document_item-taxamountincocodecrcy.
                 COLLECT ls_tree INTO et_report_tree.
                 "level2
                 ls_tree-level2      = ls_calc-level2.

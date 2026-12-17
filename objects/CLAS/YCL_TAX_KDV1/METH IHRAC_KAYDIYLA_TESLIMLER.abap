@@ -6,7 +6,7 @@
         WHEN '0401'."ihraç kaydı ile teslimlere ait bildirim.
           APPEND VALUE #( islem_turu = ls_report_tree-level3
                           teslim_bedeli = ls_report_tree-taxamountincocodecrcy + ls_report_tree-taxbaseamountincocodecrcy
-                          kdv_orani = ls_report_tree-taxratio
+                          kdv_orani = ls_report_tree-taxratio / 100
                           ) TO cs_json-ihrac_kaydiyla_teslimler-ihrac_kaydiyla_tesl_ait_bild.
         WHEN '0402'."yüklenen kdv "TODO toplam kdv tutarı
           cs_json-ihrac_kaydiyla_teslimler-yuklenilen_kdv = ls_report_tree-taxamountincocodecrcy.
