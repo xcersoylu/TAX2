@@ -71,7 +71,11 @@
             ASSIGN cs_data TO <lv_string>.
 
             IF <lv_string> IS ASSIGNED.
-              SHIFT <lv_string> RIGHT DELETING TRAILING space.
+
+              REPLACE ALL OCCURRENCES OF REGEX '\s+$'
+                IN <lv_string>
+                WITH ''.
+
             ENDIF.
 
           ENDIF.

@@ -173,7 +173,7 @@
                                          WHEN ls_calc-paymenttype IS NOT INITIAL THEN ls_calc-paymenttype
                                          WHEN ls_calc-taxcode IS NOT INITIAL THEN ls_calc-taxcode
                                          ELSE 'Detay' ).
-                ls_tree-level3_tx = 'Detay'.
+                ls_tree-level3_tx = COND #(  WHEN ls_calc-transactiontype_tx IS INITIAL THEN 'Detay' ELSE ls_calc-transactiontype_tx ).
                 IF ls_calc-collect IS INITIAL.
                   ls_tree-taxratio                    = ls_calc-taxratio.
                   ls_tree-notificationtype            = ls_calc-notificationtype.
@@ -322,4 +322,12 @@
         ENDLOOP.
       ENDIF.
     ENDLOOP.
+    READ TABLE et_report_tree ASSIGNING <ls_tree> WHERE level1 = '05'
+                                                    AND level2 = ''
+                                                    AND level3 = ''.
+    IF sy-subrc = 0.
+      <ls_tree>-taxbaseamountincocodecrcy -= ls_0502_level2-taxbaseamountincocodecrcy.
+      <ls_tree>-taxamountincocodecrcy     -= ls_0502_level2-taxamountincocodecrcy.
+      <ls_tree>-withholdingamount         -= ls_0502_level2-withholdingamount.
+    ENDIF.
   ENDMETHOD.

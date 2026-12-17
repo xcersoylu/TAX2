@@ -1,25 +1,25 @@
   METHOD get_documents.
-    DATA lr_taxcode TYPE RANGE OF ytax_t_kdv1_calc-taxcode.
-    DATA lr_account TYPE RANGE OF ytax_t_kdv1_calc-account.
+*    DATA lr_taxcode TYPE RANGE OF ytax_t_kdv1_calc-taxcode.
+*    DATA lr_account TYPE RANGE OF ytax_t_kdv1_calc-account.
     DATA lt_dynamic_values TYPE TABLE OF i_operationalacctgdocitem.
     SELECT SINGLE withholdingfield FROM ytax_t_kdv1_calc WHERE companycode = @mv_companycode
                                                            AND withholdingfield <> ''
                                                            INTO @DATA(lv_dynamic_field).
-    SELECT DISTINCT 'I' AS sign ,
-                    'EQ' AS option,
-                    taxcode AS low
-      FROM ytax_t_kdv1_calc
-      WHERE companycode = @mv_companycode
-        AND taxcode <> ''
-      INTO CORRESPONDING FIELDS OF TABLE @lr_taxcode.
-
-    SELECT DISTINCT 'I' AS sign ,
-                    'EQ' AS option,
-                    account AS low
-      FROM ytax_t_kdv1_calc
-      WHERE companycode = @mv_companycode
-        AND account <> ''
-      INTO CORRESPONDING FIELDS OF TABLE @lr_account.
+*    SELECT DISTINCT 'I' AS sign ,
+*                    'EQ' AS option,
+*                    taxcode AS low
+*      FROM ytax_t_kdv1_calc
+*      WHERE companycode = @mv_companycode
+*        AND taxcode <> ''
+*      INTO CORRESPONDING FIELDS OF TABLE @lr_taxcode.
+*
+*    SELECT DISTINCT 'I' AS sign ,
+*                    'EQ' AS option,
+*                    account AS low
+*      FROM ytax_t_kdv1_calc
+*      WHERE companycode = @mv_companycode
+*        AND account <> ''
+*      INTO CORRESPONDING FIELDS OF TABLE @lr_account.
 
     SELECT companycode,
            accountingdocument,
@@ -46,8 +46,8 @@
         WHERE companycode = i_journalentry~companycode
           AND accountingdocument = i_journalentry~accountingdocument
           AND fiscalyear = i_journalentry~fiscalyear
-          AND taxcode IN @lr_taxcode
-          AND glaccount IN @lr_account
+*          AND taxcode IN @lr_taxcode
+*          AND glaccount IN @lr_account
     )
     INTO CORRESPONDING FIELDS OF TABLE @et_documents.
     IF sy-subrc = 0.
@@ -65,8 +65,8 @@
       FROM @et_documents AS h INNER JOIN i_operationalacctgdoctaxitem AS bset ON bset~companycode = h~companycode
                                                                              AND bset~accountingdocument = h~accountingdocument
                                                                              AND bset~fiscalyear = h~fiscalyear
-       WHERE bset~taxcode IN @lr_taxcode
-         AND bset~glaccount IN @lr_account
+*       WHERE bset~taxcode IN @lr_taxcode
+*         AND bset~glaccount IN @lr_account
        INTO CORRESPONDING FIELDS OF TABLE @et_documents_item.
       IF sy-subrc = 0.
         IF lv_dynamic_field IS NOT INITIAL.
