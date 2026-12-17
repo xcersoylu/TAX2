@@ -67,5 +67,11 @@
       CHANGING
         cs_json          = ms_json
     ).
+
+    trim_amount_fields(
+      CHANGING
+        cs_data = ms_json
+    ).
+
     rs_json = ms_json.
   ENDMETHOD.
