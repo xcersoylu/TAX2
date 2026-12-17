@@ -147,12 +147,14 @@
                 ls_tree-companycode                 = ls_document_item-companycode.
                 ls_tree-level1                      = ls_calc-level1.
                 ls_tree-level1_tx                   = ls_level1-level1_tx.
+                ls_tree-companycodecurrency         = ls_document_item-companycodecurrency.
                 IF ls_calc-level2 <> '0203'. "indirilecek KDV bu seviye 1 toplamına dahil edilmeeyecek.
                   ls_tree-taxbaseamountincocodecrcy   = ls_document_item-taxbaseamountincocodecrcy.
                   ls_tree-taxamountincocodecrcy       = ls_document_item-taxamountincocodecrcy.
-                  ls_tree-companycodecurrency         = ls_document_item-companycodecurrency.
 *                ls_tree-withholdingamount           = ls_document_item-taxamountincocodecrcy  * ls_calc-withholdingtaxratio.
-                  ls_tree-withholdingamount           = ls_document_item-taxamountincocodecrcy.
+                  IF ls_calc-withholdingtaxratio IS NOT INITIAL.
+                    ls_tree-withholdingamount           = ls_document_item-taxamountincocodecrcy.
+                  ENDIF.
                 ENDIF.
                 COLLECT ls_tree INTO et_report_tree.
 
@@ -162,9 +164,10 @@
                 IF ls_calc-level2 = '0203'.
                   ls_tree-taxbaseamountincocodecrcy   = ls_document_item-taxbaseamountincocodecrcy.
                   ls_tree-taxamountincocodecrcy       = ls_document_item-taxamountincocodecrcy.
-                  ls_tree-companycodecurrency         = ls_document_item-companycodecurrency.
 *                ls_tree-withholdingamount           = ls_document_item-taxamountincocodecrcy  * ls_calc-withholdingtaxratio.
-                  ls_tree-withholdingamount           = ls_document_item-taxamountincocodecrcy.
+                  IF ls_calc-withholdingtaxratio IS NOT INITIAL.
+                    ls_tree-withholdingamount           = ls_document_item-taxamountincocodecrcy.
+                  ENDIF.
                 ENDIF.
                 COLLECT ls_tree INTO et_report_tree.
 
@@ -201,7 +204,9 @@
                                 withholdingratio             = ls_calc-withholdingtaxratio
                                 companycodecurrency          = ls_document_item-companycodecurrency
                                 taxcoderatio                 = ls_calc-taxratio
-                                notificationtype             = ls_calc-notificationtype ) TO et_report_detail.
+                                notificationtype             = ls_calc-notificationtype
+                                postingdate                  = ls_document-postingdate
+                                documentdate                 = ls_document-documentdate ) TO et_report_detail.
               ENDLOOP.
             ENDLOOP.
           ELSE.
@@ -240,15 +245,30 @@
                 ls_tree-companycode                 = ls_document_item-companycode.
                 ls_tree-level1                      = ls_calc-level1.
                 ls_tree-level1_tx                   = ls_level1-level1_tx.
-                ls_tree-taxbaseamountincocodecrcy   = ls_document_item-taxbaseamountincocodecrcy.
-                ls_tree-taxamountincocodecrcy       = ls_document_item-taxamountincocodecrcy.
                 ls_tree-companycodecurrency         = ls_document_item-companycodecurrency.
-                ls_tree-withholdingamount           = ls_document_item-taxamountincocodecrcy  * ls_calc-withholdingtaxratio.
+                IF ls_calc-level2 <> '0203'. "indirilecek KDV bu seviye 1 toplamına dahil edilmeeyecek.
+                  ls_tree-taxbaseamountincocodecrcy   = ls_document_item-taxbaseamountincocodecrcy.
+                  ls_tree-taxamountincocodecrcy       = ls_document_item-taxamountincocodecrcy.
+*                ls_tree-withholdingamount           = ls_document_item-taxamountincocodecrcy  * ls_calc-withholdingtaxratio.
+                  IF ls_calc-withholdingtaxratio IS NOT INITIAL.
+                    ls_tree-withholdingamount           = ls_document_item-taxamountincocodecrcy.
+                  ENDIF.
+                ENDIF.
                 COLLECT ls_tree INTO et_report_tree.
+
                 "level2
                 ls_tree-level2      = ls_calc-level2.
                 ls_tree-level2_tx   = ls_level2-level2_tx.
+                IF ls_calc-level2 = '0203'.
+                  ls_tree-taxbaseamountincocodecrcy   = ls_document_item-taxbaseamountincocodecrcy.
+                  ls_tree-taxamountincocodecrcy       = ls_document_item-taxamountincocodecrcy.
+*                ls_tree-withholdingamount           = ls_document_item-taxamountincocodecrcy  * ls_calc-withholdingtaxratio.
+                  IF ls_calc-withholdingtaxratio IS NOT INITIAL.
+                    ls_tree-withholdingamount           = ls_document_item-taxamountincocodecrcy.
+                  ENDIF.
+                ENDIF.
                 COLLECT ls_tree INTO et_report_tree.
+
                 "level3
                 ls_tree-level3 = COND #( WHEN ls_calc-transactiontype IS NOT INITIAL THEN ls_calc-transactiontype
                                          WHEN ls_calc-paymenttype IS NOT INITIAL THEN ls_calc-paymenttype
@@ -283,7 +303,9 @@
                                 withholdingratio             = ls_calc-withholdingtaxratio
                                 companycodecurrency          = ls_document_item-companycodecurrency
                                 taxcoderatio                 = ls_calc-taxratio
-                                notificationtype             = ls_calc-notificationtype ) TO et_report_detail.
+                                notificationtype             = ls_calc-notificationtype
+                                postingdate                  = ls_document-postingdate
+                                documentdate                 = ls_document-documentdate ) TO et_report_detail.
 
               ENDLOOP.
             ENDLOOP.

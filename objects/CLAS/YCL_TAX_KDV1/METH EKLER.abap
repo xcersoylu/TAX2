@@ -152,7 +152,9 @@
           APPEND VALUE #( odeme_turu = ls_report_tree-level3
                           kdv_tutari = ls_report_tree-taxamountincocodecrcy
                           donem = |{ mv_fiscalyear }{ mv_fiscalperiod }{ mv_fiscalyear }{ mv_fiscalperiod }|
-                          odeme_tarihi = '' "Sümeyye
+                          odeme_tarihi = |{ cl_abap_context_info=>get_system_date( ) DATE = ISO }|
+                          belge_no = '' "Sümeyye
+                          iade_dosya_no = ''
                           ) TO cs_json-ekler-sorumlu_sifatiyla_odenen_kdv.
         WHEN '0113'. "devreden kdv den çıkarılan fatura "Şuan kullanılmıyor
       ENDCASE.

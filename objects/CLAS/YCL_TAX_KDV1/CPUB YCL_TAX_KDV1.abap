@@ -299,8 +299,9 @@ CLASS ycl_tax_kdv1 DEFINITION
     TYPES ty_t_diger_indirim TYPE STANDARD TABLE OF ty_diger_indirim WITH EMPTY KEY.
 
     TYPES: BEGIN OF ty_indirilecek_kdv_dagilimi,
-             kdv_orani  TYPE decfloat34,
-             kdv_tutari TYPE string,
+             indirim_turu TYPE string,
+             kdv_orani    TYPE decfloat34,
+             kdv_tutari   TYPE string,
            END OF ty_indirilecek_kdv_dagilimi.
     TYPES ty_t_indirilecek_kdv_dagilimi TYPE STANDARD TABLE OF ty_indirilecek_kdv_dagilimi WITH EMPTY KEY.
 

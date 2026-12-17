@@ -6,6 +6,6 @@
     SELECT * FROM ytax_t_rep_param WHERE companycode = @mv_companycode AND reportname = 'KDV1' INTO TABLE @mt_report_parameters.
     mv_datefield = VALUE #( mt_report_parameters[ name = 'DATE' ]-value OPTIONAL ).
     IF mv_datefield IS INITIAL.
-      mv_datefield = 'DocumentDate'.
+      mv_datefield = 'PostingDate'.
     ENDIF.
   ENDMETHOD.
