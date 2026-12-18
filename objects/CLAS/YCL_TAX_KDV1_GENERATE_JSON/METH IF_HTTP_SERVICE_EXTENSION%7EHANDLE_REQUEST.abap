@@ -52,6 +52,29 @@
     REPLACE ALL OCCURRENCES OF '"devredenKdvdenCikFatura"'
       IN lv_json_formatted WITH '"devredenKdvdenCikarilanFatura"'.
 ****************************************************************
+*Json dan kaldırılacak node var mı ?
+    DATA lt_json_paths TYPE ycl_tax_json_util=>ty_t_json_path.
+
+    SELECT value
+      FROM ytax_t_rep_param
+      WHERE companycode = @ms_request-companycode
+        AND reportname  = 'KDV1'
+        AND name        = 'JSON_EXCLUDE'
+      INTO TABLE @DATA(lt_json_parameters).
+    IF sy-subrc = 0.
+      LOOP AT lt_json_parameters INTO DATA(lv_json_parameter).
+
+        IF lv_json_parameter IS NOT INITIAL.
+          APPEND CONV string( lv_json_parameter ) TO lt_json_paths.
+        ENDIF.
+
+      ENDLOOP.
+
+      lv_json_formatted = ycl_tax_json_util=>remove_json_paths(
+        iv_json       = lv_json_formatted
+        it_json_paths = lt_json_paths
+      ).
+    ENDIF.
     ms_response-kdv1_json = lv_json_formatted.
     IF ms_request-send_gib = abap_true.
       SELECT SINGLE * FROM ytax_t_wslog WHERE companycode = @ms_request-companycode
