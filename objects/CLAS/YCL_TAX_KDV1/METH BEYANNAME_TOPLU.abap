@@ -50,6 +50,14 @@
           iv_json_uuid = lv_json_uuid
           iv_response  = lv_response
         ).
+        IF es_http_status-code < 200 OR es_http_status-code >= 300.
+          mo_log->update_log(
+            iv_log_uuid   = mv_log_uuid
+            iv_status     = 'HATA'
+            iv_gib_status = CONV #( es_http_status-code )
+          ).
+          RETURN.
+        ENDIF.
         xco_cp_json=>data->from_string( lv_response )->apply( VALUE #( ( xco_cp_json=>transformation->camel_case_to_underscore ) ) )->write_to( REF #( es_response ) ).
         IF es_response-messages-error_messages IS INITIAL.
           mo_log->update_log(
