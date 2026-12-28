@@ -532,6 +532,154 @@
     APPEND VALUE #( reportname = 'KDV2' level1 = '02' level2 = '0202' level2_tx = 'İhtirazi Kayıt Açıklama' level2_json = 'ihtiraziKayitAciklama' ) TO lt_level2.
     APPEND VALUE #( reportname = 'KDV2' level1 = '02' level2 = '0203' level2_tx = 'Düzeltme Açıklama' level2_json = 'duzeltmeAciklama' ) TO lt_level2.
 
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0101' transactiontype = 'KDV2_106'
+    transactiontype_tx = 'İthal Edilen Malın Bedelinde Sonradan Ortaya Çıkan Ödemeler' ) to lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0103' transactiontype = 'KDV2_101'
+    transactiontype_tx = 'İkametgâhı, işyeri, kanuni merkezi ve iş merkezi Türkiye de bulunmayanlar tarafından yapılan işlemler' ) to lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0103' transactiontype = 'KDV2_102'
+    transactiontype_tx = 'Serbest meslek faaliyeti çerçevesinde yapılan teslim ve hizmetler' ) to lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0103' transactiontype = 'KDV2_103'
+    transactiontype_tx = 'Kiralama işlemleri' ) to lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0103' transactiontype = 'KDV2_104'
+    transactiontype_tx = 'Reklâm verme işlemleri' ) to lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0103' transactiontype = 'KDV2_105'
+    transactiontype_tx = '5300 sayılı Kanun kapsamında düzenlenen ürün senetlerinin temsil ettiği ürünü depodan çekecek olanlara yapılacak teslimler' ) to lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0103' transactiontype = 'KDV2_106'
+    transactiontype_tx = 'İthal edilen malın bedelinde sonradan ortaya çıkan ödemeler' ) to lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0103' transactiontype = 'KDV2_201'
+    transactiontype_tx = 'Yapım işleri ile bu işlerle birlikte ifa edilen mühendislik-mimarlık ve etüt-proje hizmetleri' ) to lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0103' transactiontype = 'KDV2_202'
+    transactiontype_tx = 'Etüt, plan-proje, danışmanlık, denetim ve benzeri hizmetler' ) to lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0103' transactiontype = 'KDV2_203'
+    transactiontype_tx = 'Makine, teçhizat, demirbaş ve taşıtlara ait tadil, bakım ve onarım hizmetleri' ) to lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0103' transactiontype = 'KDV2_204'
+    transactiontype_tx = 'Yemek servis hizmeti' ) to lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0103' transactiontype = 'KDV2_205'
+    transactiontype_tx = 'Organizasyon hizmeti' ) to lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0103' transactiontype = 'KDV2_206'
+    transactiontype_tx = 'İşgücü temin hizmetleri' ) to lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0103' transactiontype = 'KDV2_207'
+    transactiontype_tx = 'Özel güvenlik hizmeti' ) to lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0103' transactiontype = 'KDV2_208'
+    transactiontype_tx = 'Yapı denetim hizmetleri' ) to lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0103' transactiontype = 'KDV2_209'
+    transactiontype_tx = 'Fason olarak yaptırılan tekstil ve konfeksiyon işleri, çanta ve ayakkabı dikim işleri ve bu işlere aracılık hizmetleri' ) to lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0103' transactiontype = 'KDV2_210'
+    transactiontype_tx = 'Turistik mağazalara verilen müşteri bulma / götürme hizmetleri' ) to lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0103' transactiontype = 'KDV2_211'
+    transactiontype_tx = 'Spor kulüplerinin yayın, reklâm ve isim hakkı gelirlerine konu işlemleri' ) to lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0103' transactiontype = 'KDV2_212'
+    transactiontype_tx = 'Temizlik hizmeti' ) to lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0103' transactiontype = 'KDV2_213'
+    transactiontype_tx = 'Çevre ve bahçe bakım hizmetleri' ) to lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0103' transactiontype = 'KDV2_214'
+    transactiontype_tx = 'Servis taşımacılığı hizmeti' ) to lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0103' transactiontype = 'KDV2_215'
+    transactiontype_tx = 'Her türlü baskı ve basım hizmetleri' ) to lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0103' transactiontype = 'KDV2_216'
+    transactiontype_tx = 'Diğer hizmetler' ) to lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0103' transactiontype = 'KDV2_217'
+    transactiontype_tx = 'Hurda metalden elde edilen külçe teslimi' ) to lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0103' transactiontype = 'KDV2_218'
+    transactiontype_tx = 'Hurda metalden elde edilenler dışındaki bakır, çinko, demir çelik, alüminyum ve kurşun külçe teslimi' ) to lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0103' transactiontype = 'KDV2_219'
+    transactiontype_tx = 'Bakır, çinko, alüminyum ve kurşun ürünlerinin teslimi' ) to lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0103' transactiontype = 'KDV2_220'
+    transactiontype_tx = 'İstisnadan vazgeçenlerin hurda ve atık teslimi' ) to lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0103' transactiontype = 'KDV2_221'
+    transactiontype_tx = 'Metal, plastik, lastik, kauçuk, kâğıt ve cam hurda ve atıklardan elde edilen hammadde teslimi' ) to lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0103' transactiontype = 'KDV2_222'
+    transactiontype_tx = 'Pamuk, tiftik, yün ve yapağı ile ham post ve deri teslimleri' ) to lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0103' transactiontype = 'KDV2_223'
+    transactiontype_tx = 'Ağaç ve orman ürünleri teslimi' ) to lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0103' transactiontype = 'KDV2_224'
+    transactiontype_tx = 'Yük taşımacılığı hizmeti' ) to lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0103' transactiontype = 'KDV2_225'
+    transactiontype_tx = 'Ticari reklam hizmetleri' ) to lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0103' transactiontype = 'KDV2_226'
+    transactiontype_tx = 'Diğer teslimler' ) to lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0103' transactiontype = 'KDV2_227'
+    transactiontype_tx = 'Demir çelik ürünlerinin teslimi' ) to lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0103' transactiontype = 'KDV2_250'
+    transactiontype_tx = 'Diğerleri' ) to lt_transactiontype.
+
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0102'
+  transactiontype = 'KDV2_301'
+  transactiontype_tx = 'Yapım işleri ile bu işlerle birlikte ifa edilen mühendislik-mimarlık ve etüt-proje hizmetleri' ) TO lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0102'
+  transactiontype = 'KDV2_302'
+  transactiontype_tx = 'Etüt, plan-proje, danışmanlık, denetim ve benzeri hizmetler' ) TO lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0102'
+  transactiontype = 'KDV2_303'
+  transactiontype_tx = 'Makine, teçhizat, demirbaş ve taşıtlara ait tadil, bakım ve onarım hizmetleri' ) TO lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0102'
+  transactiontype = 'KDV2_304'
+  transactiontype_tx = 'Yemek servis hizmeti' ) TO lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0102'
+  transactiontype = 'KDV2_305'
+  transactiontype_tx = 'Organizasyon hizmeti' ) TO lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0102'
+  transactiontype = 'KDV2_306'
+  transactiontype_tx = 'İşgücü temin hizmetleri' ) TO lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0102'
+  transactiontype = 'KDV2_307'
+  transactiontype_tx = 'Özel güvenlik hizmeti' ) TO lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0102'
+  transactiontype = 'KDV2_308'
+  transactiontype_tx = 'Yapı denetim hizmetleri' ) TO lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0102'
+  transactiontype = 'KDV2_309'
+  transactiontype_tx = 'Fason olarak yaptırılan tekstil ve konfeksiyon işleri, çanta ve ayakkabı dikim işleri ve bu işlere aracılık hizmetleri' ) TO lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0102'
+  transactiontype = 'KDV2_310'
+  transactiontype_tx = 'Turistik mağazalara verilen müşteri bulma / götürme hizmetleri' ) TO lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0102'
+  transactiontype = 'KDV2_311'
+  transactiontype_tx = 'Spor kulüplerinin yayın, reklâm ve isim hakkı gelirlerine konu işlemleri' ) TO lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0102'
+  transactiontype = 'KDV2_312'
+  transactiontype_tx = 'Temizlik hizmeti' ) TO lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0102'
+  transactiontype = 'KDV2_313'
+  transactiontype_tx = 'Çevre ve bahçe bakım hizmetleri' ) TO lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0102'
+  transactiontype = 'KDV2_314'
+  transactiontype_tx = 'Servis taşımacılığı hizmeti' ) TO lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0102'
+  transactiontype = 'KDV2_315'
+  transactiontype_tx = 'Her türlü baskı ve basım hizmetleri' ) TO lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0102'
+  transactiontype = 'KDV2_316'
+  transactiontype_tx = 'Hurda metalden elde edilen külçe teslimi' ) TO lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0102'
+  transactiontype = 'KDV2_317'
+  transactiontype_tx = 'Hurda metalden elde edilenler dışındaki bakır, çinko, demir çelik, alüminyum ve kurşun külçe teslimi' ) TO lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0102'
+  transactiontype = 'KDV2_318'
+  transactiontype_tx = 'Bakır, çinko, alüminyum ve kurşun ürünlerinin teslimi' ) TO lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0102'
+  transactiontype = 'KDV2_319'
+  transactiontype_tx = 'İstisnadan vazgeçenlerin hurda ve atık teslimi' ) TO lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0102'
+  transactiontype = 'KDV2_320'
+  transactiontype_tx = 'Metal, plastik, lastik, kauçuk, kâğıt ve cam hurda ve atıklardan elde edilen hammadde teslimi' ) TO lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0102'
+  transactiontype = 'KDV2_321'
+  transactiontype_tx = 'Pamuk, tiftik, yün ve yapağı ile ham post ve deri teslimleri' ) TO lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0102'
+  transactiontype = 'KDV2_322'
+  transactiontype_tx = 'Ağaç ve orman ürünleri teslimi' ) TO lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0102'
+  transactiontype = 'KDV2_323'
+  transactiontype_tx = 'Yük taşımacılığı hizmeti' ) TO lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0102'
+  transactiontype = 'KDV2_324'
+  transactiontype_tx = 'Ticari reklam hizmetleri' ) TO lt_transactiontype.
+APPEND VALUE #( reportname = 'KDV2' level1 = '01' level2 = '0102'
+  transactiontype = 'KDV2_325'
+  transactiontype_tx = 'Demir çelik ürünlerinin teslimi' ) TO lt_transactiontype.
+
+
     MODIFY ytax_t_level1 FROM TABLE @lt_level1.
     MODIFY ytax_t_level2 FROM TABLE @lt_level2.
     MODIFY ytax_t_trantype FROM TABLE @lt_transactiontype.

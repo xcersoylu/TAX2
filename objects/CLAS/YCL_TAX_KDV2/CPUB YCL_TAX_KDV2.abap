@@ -72,15 +72,15 @@ CLASS ycl_tax_kdv2 DEFINITION
                            WITH EMPTY KEY.
 
     TYPES: BEGIN OF ty_kdvkesinti,
-             islemturu         TYPE string,
-             odemeturu         TYPE string,
-             adsoyadunvan      TYPE string,
-             tckn              TYPE string,
-             vkn               TYPE string,
-             kimliknumarasi    TYPE string,
-             vergiyetabimatrah TYPE string,
-             kdvorani          TYPE decfloat34,
-             tevkifatorani     TYPE decfloat34,
+             islem_turu          TYPE string,
+             odeme_turu          TYPE string,
+             ad_soyad_unvan      TYPE string,
+             tckn                TYPE string,
+             vkn                 TYPE string,
+             kimlik_numarasi     TYPE string,
+             vergiye_tabi_matrah TYPE string,
+             kdv_orani           TYPE decfloat34,
+             tevkifat_orani      TYPE decfloat34,
            END OF ty_kdvkesinti.
 
     TYPES ty_t_kdvkesinti TYPE STANDARD TABLE OF ty_kdvkesinti

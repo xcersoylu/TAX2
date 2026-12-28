@@ -188,7 +188,8 @@
                                 withholdingratio             = ls_calc-withholdingtaxratio
                                 companycodecurrency          = ls_document_item-companycodecurrency
                                 taxcoderatio                 = ls_calc-taxratio
-                                notificationtype             = ls_calc-notificationtype ) TO et_report_detail.
+                                notificationtype             = ls_calc-notificationtype
+                                paymenttype                  = ls_calc-paymenttype ) TO et_report_detail.
               ENDLOOP.
             ENDLOOP.
           ELSE.
@@ -273,7 +274,8 @@
                                 withholdingratio             = ls_calc-withholdingtaxratio
                                 companycodecurrency          = ls_document_item-companycodecurrency
                                 taxcoderatio                 = ls_calc-taxratio
-                                notificationtype             = ls_calc-notificationtype ) TO et_report_detail.
+                                notificationtype             = ls_calc-notificationtype
+                                paymenttype                  = ls_calc-paymenttype ) TO et_report_detail.
 
               ENDLOOP.
             ENDLOOP.

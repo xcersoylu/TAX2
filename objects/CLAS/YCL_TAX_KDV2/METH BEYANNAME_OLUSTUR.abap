@@ -41,8 +41,11 @@
       CATCH cx_uuid_error.
     ENDTRY.
     TRY.
-        DATA(lo_http_destination) = cl_http_destination_provider=>create_by_url( CONV #( VALUE #( mt_report_parameters[ name = 'BEYANNAME_OLUSTUR' ]-value OPTIONAL ) ) ).
-        DATA(lo_web_http_client) = cl_web_http_client_manager=>create_by_http_destination( lo_http_destination ) .
+*        DATA(lo_http_destination) = cl_http_destination_provider=>create_by_url( CONV #( VALUE #( mt_report_parameters[ name = 'BEYANNAME_OLUSTUR' ]-value OPTIONAL ) ) ).
+        DATA(lo_destination) = cl_http_destination_provider=>create_by_comm_arrangement( comm_scenario  = 'YCS_TAX_GIB'
+                                                                                 service_id     = 'YOS_TAX_GIB_REST'
+                                                                                 comm_system_id = CONV #( VALUE #( mt_report_parameters[ name = 'COMM_SYSTEM_ID' ]-value OPTIONAL ) ) ).
+        DATA(lo_web_http_client) = cl_web_http_client_manager=>create_by_http_destination( lo_destination ) .
         DATA(lo_web_http_request) = lo_web_http_client->get_http_request( ).
         lo_web_http_request->set_header_fields( VALUE #( ( name = 'Accept' value = 'application/json' )
                                                          ( name = 'Content-Type' value = 'application/json' )
@@ -50,6 +53,9 @@
                                                          ( name = 'CHANNEL' value = ms_company_parameters-channel )
                                                          ( name = 'MUKELLEF-VKN' value = ms_company_parameters-mvkn )
                                                          ( name = 'ENTEGRATOR' value = ms_company_parameters-entegrator ) ) ).
+        lo_web_http_request->set_uri_path(
+            i_uri_path = '/kdv2/beyanname'
+        ).
         lo_web_http_request->set_text(
           EXPORTING
             i_text   = lv_json_formatted

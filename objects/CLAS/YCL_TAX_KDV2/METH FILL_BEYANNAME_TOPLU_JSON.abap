@@ -24,4 +24,11 @@
                                   eposta = ms_company_parameters-demail
                                   telefon = ms_company_parameters-dphone ).
     ms_json-duzeltme_mi = abap_false.
+    ekler(
+      EXPORTING
+        it_report_tree   = it_report_tree
+        it_report_detail = it_report_detail
+      CHANGING
+        cs_json          = ms_json
+    ).
   ENDMETHOD.
