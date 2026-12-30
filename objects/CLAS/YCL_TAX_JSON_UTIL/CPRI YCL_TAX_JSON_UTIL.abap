@@ -1,4 +1,5 @@
   PRIVATE SECTION.
+
     CLASS-METHODS skip_json_whitespace
       IMPORTING
         iv_json            TYPE string
@@ -26,3 +27,11 @@
         ev_comma_after  TYPE i
       RETURNING
         VALUE(rv_found) TYPE abap_bool.
+
+    CLASS-METHODS remove_path_recursive
+      IMPORTING
+        iv_value        TYPE string
+        it_parts        TYPE ty_t_json_path
+        iv_part_index   TYPE i
+      RETURNING
+        VALUE(rv_value) TYPE string.

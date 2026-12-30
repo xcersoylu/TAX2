@@ -115,7 +115,9 @@
         lv_position = ev_comma_before + 1.
 
       ELSE.
+
         RETURN.
+
       ENDIF.
 
     ENDWHILE.

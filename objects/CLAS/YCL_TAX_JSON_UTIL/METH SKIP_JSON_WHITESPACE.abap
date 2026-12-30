@@ -1,7 +1,8 @@
   METHOD skip_json_whitespace.
 
-    DATA lv_char TYPE c LENGTH 1.
-    DATA lv_length TYPE i.
+    DATA:
+      lv_char   TYPE c LENGTH 1,
+      lv_length TYPE i.
 
     rv_position = iv_position.
     lv_length = strlen( iv_json ).
@@ -18,7 +19,9 @@
         rv_position = rv_position + 1.
 
       ELSE.
+
         EXIT.
+
       ENDIF.
 
     ENDWHILE.

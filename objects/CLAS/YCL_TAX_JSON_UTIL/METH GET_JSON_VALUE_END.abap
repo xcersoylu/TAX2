@@ -18,7 +18,7 @@
 
     lv_char = iv_json+iv_start(1).
 
-    "String
+    "STRING
     IF lv_char = '"'.
 
       lv_position = iv_start + 1.
@@ -28,12 +28,15 @@
         lv_char = iv_json+lv_position(1).
 
         IF lv_escape = abap_true.
+
           lv_escape = abap_false.
 
         ELSEIF lv_char = '\'.
+
           lv_escape = abap_true.
 
         ELSEIF lv_char = '"'.
+
           rv_end = lv_position + 1.
           RETURN.
 
@@ -47,7 +50,8 @@
 
     ENDIF.
 
-    "Object veya Array
+
+    "OBJECT veya ARRAY
     IF lv_char = '{' OR lv_char = '['.
 
       IF lv_char = '{'.
@@ -65,12 +69,15 @@
         IF lv_in_string = abap_true.
 
           IF lv_escape = abap_true.
+
             lv_escape = abap_false.
 
           ELSEIF lv_char = '\'.
+
             lv_escape = abap_true.
 
           ELSEIF lv_char = '"'.
+
             lv_in_string = abap_false.
 
           ENDIF.
@@ -114,15 +121,20 @@
 
     ENDIF.
 
-    "Number, true, false, null
+
+    "NUMBER, TRUE, FALSE, NULL
     lv_position = iv_start.
 
     WHILE lv_position < lv_length.
 
       lv_char = iv_json+lv_position(1).
 
-      IF lv_char = ',' OR lv_char = '}' OR lv_char = ']'.
+      IF lv_char = ','
+         OR lv_char = '}'
+         OR lv_char = ']'.
+
         EXIT.
+
       ENDIF.
 
       lv_position = lv_position + 1.
