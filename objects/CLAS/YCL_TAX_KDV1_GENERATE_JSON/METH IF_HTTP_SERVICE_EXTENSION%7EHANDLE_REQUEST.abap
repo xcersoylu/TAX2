@@ -59,7 +59,7 @@
       FROM ytax_t_rep_param
       WHERE companycode = @ms_request-companycode
         AND reportname  = 'KDV1'
-        AND name        = 'JSON_EXCLUDE'
+        AND name        LIKE 'JSON_EXCLUDE%'
       INTO TABLE @DATA(lt_json_parameters).
     IF sy-subrc = 0.
       LOOP AT lt_json_parameters INTO DATA(lv_json_parameter).
