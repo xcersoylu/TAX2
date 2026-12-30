@@ -56,7 +56,14 @@
           iv_json_uuid = lv_json_uuid
           iv_response  = lv_response
         ).
-        xco_cp_json=>data->from_string( lv_response )->apply( VALUE #( ( xco_cp_json=>transformation->camel_case_to_underscore ) ) )->write_to( REF #( es_response ) ).
+*        xco_cp_json=>data->from_string( lv_response )->apply( VALUE #( ( xco_cp_json=>transformation->camel_case_to_underscore ) ) )->write_to( REF #( es_response ) ).
+        /ui2/cl_json=>deserialize(
+          EXPORTING
+            json        = lv_response
+            pretty_name = /ui2/cl_json=>pretty_mode-camel_case
+          CHANGING
+            data        = es_response
+        ).
         IF es_response-messages-error_messages IS INITIAL.
           mo_log->update_log(
             iv_log_uuid      = mv_log_uuid
