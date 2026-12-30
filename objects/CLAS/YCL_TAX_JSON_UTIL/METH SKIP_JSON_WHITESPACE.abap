@@ -2,7 +2,11 @@
 
     DATA:
       lv_char   TYPE c LENGTH 1,
+      lv_cr     TYPE c LENGTH 1,
       lv_length TYPE i.
+
+    "cr_lf iki karakterdir; atamada yalnizca ilki (CR) alinir
+    lv_cr = cl_abap_char_utilities=>cr_lf.
 
     rv_position = iv_position.
     lv_length = strlen( iv_json ).
@@ -14,7 +18,7 @@
       IF lv_char = space
          OR lv_char = cl_abap_char_utilities=>horizontal_tab
          OR lv_char = cl_abap_char_utilities=>newline
-         OR lv_char = cl_abap_char_utilities=>cr_lf.
+         OR lv_char = lv_cr.
 
         rv_position = rv_position + 1.
 

@@ -85,7 +85,8 @@
         iv_start = ev_value_start
       ).
 
-      IF lv_key = |"{ iv_member }"|.
+      "Parametre tablodan buyuk harfle gelse de eslessin
+      IF to_upper( lv_key ) = to_upper( |"{ iv_member }"| ).
 
         ev_comma_after = skip_json_whitespace(
           iv_json     = iv_json

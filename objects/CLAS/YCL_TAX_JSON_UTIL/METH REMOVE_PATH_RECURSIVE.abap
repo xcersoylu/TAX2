@@ -112,7 +112,7 @@ METHOD remove_path_recursive.
       lv_child = remove_path_recursive(
         iv_value      = lv_child
         it_parts      = it_parts
-        iv_part_index = iv_part_index + 1
+        iv_part_index = iv_part_index
       ).
 
       lv_result = lv_result && lv_child.
