@@ -86,6 +86,15 @@
           CHANGING
             data        = es_response
         ).
+        IF es_http_status-code < 200 OR es_http_status-code >= 300.
+          APPEND VALUE #( message = |Beyanname Oluştur Servisi HTTP Code: { es_http_status-code } Reason: { es_http_status-reason }| ) TO es_response-messages-error_messages.
+          mo_log->update_log(
+            iv_log_uuid   = mv_log_uuid
+            iv_status     = 'HATA'
+            iv_gib_status = CONV #( es_http_status-code )
+          ).
+          RETURN.
+        ENDIF.
         IF es_response-data-id IS NOT INITIAL. "beyanname oluştu
           mo_log->update_log(
             iv_log_uuid      = mv_log_uuid

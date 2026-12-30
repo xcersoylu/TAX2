@@ -78,7 +78,13 @@
           iv_json_uuid = lv_json_uuid
           iv_response  = lv_response
         ).
-
+        /ui2/cl_json=>deserialize(
+          EXPORTING
+            json        = lv_response
+            pretty_name = /ui2/cl_json=>pretty_mode-camel_case
+          CHANGING
+            data        = es_response
+        ).
         IF es_http_status-code < 200 OR es_http_status-code >= 300.
           APPEND VALUE #( message = |Beyanname oluştur servisi HTTP Code: { es_http_status-code } Reason: { es_http_status-reason }| ) TO es_response-messages-error_messages.
           mo_log->update_log(
@@ -90,13 +96,6 @@
         ENDIF.
 
 *        xco_cp_json=>data->from_string( lv_response )->apply( VALUE #( ( xco_cp_json=>transformation->camel_case_to_underscore ) ) )->write_to( REF #( es_response ) ).
-        /ui2/cl_json=>deserialize(
-          EXPORTING
-            json        = lv_response
-            pretty_name = /ui2/cl_json=>pretty_mode-camel_case
-          CHANGING
-            data        = es_response
-        ).
         IF es_response-data-id IS NOT INITIAL. "beyanname oluştu
           mo_log->update_log(
             iv_log_uuid      = mv_log_uuid
