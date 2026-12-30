@@ -32,7 +32,7 @@
                                                          ( name = 'MUKELLEF-VKN' value = ms_company_parameters-mvkn )
                                                          ( name = 'ENTEGRATOR' value = ms_company_parameters-entegrator ) ) ).
         lo_web_http_request->set_uri_path(
-            i_uri_path = '/kdv2/beyanname/cokluOnayla'
+            i_uri_path = 'kdv2/beyanname/cokluOnayla'
         ).
         lo_web_http_request->set_text(
           EXPORTING
@@ -71,6 +71,12 @@
             iv_gib_status    = CONV #( es_http_status-code )
           ).
         ENDIF.
-      CATCH cx_http_dest_provider_error cx_web_http_client_error cx_web_message_error.
+      CATCH cx_http_dest_provider_error cx_web_http_client_error cx_web_message_error INTO DATA(lx_error).
+        APPEND VALUE #( message = |Beyanname onay servisi çağrılamadı: { lx_error->get_text( ) }| )
+          TO es_response-messages-error_messages.
+        mo_log->update_log(
+          iv_log_uuid = mv_log_uuid
+          iv_status   = 'HATA'
+        ).
     ENDTRY.
   ENDMETHOD.
