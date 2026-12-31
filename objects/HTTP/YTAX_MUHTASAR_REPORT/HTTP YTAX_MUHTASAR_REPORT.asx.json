@@ -30,6 +30,18 @@
   ]
  },
  {
+  "table":"UCONHTTPSERVHAND",
+  "data":
+  [
+   {
+    "ID":"YTAX_MUHTASAR_REPORT",
+    "VERSION":"A",
+    "SERVICEORDER":1,
+    "SERVICEHANDLER":"YCL_TAX_MUHTASAR_REPORT"
+   }
+  ]
+ },
+ {
   "table":"UCONHTTPSERVHEAD",
   "data":
   [
@@ -40,8 +52,8 @@
     "CREATEDON":"2026-11-27",
     "CREATEDAT":"19:04:54",
     "CHANGEDBY":"SAP_CUSTOMER",
-    "CHANGEDON":"2026-11-27",
-    "CHANGEDAT":"19:04:54",
+    "CHANGEDON":"2026-12-31",
+    "CHANGEDAT":"12:49:56",
     "CREATED_BY_OBJ_PGMID":"",
     "CREATED_BY_OBJ_TYPE":"",
     "CREATED_BY_OBJ_NAME":"",
@@ -53,6 +65,18 @@
     "ICFPARGUID":"",
     "ABAP_LANGUAGE_VERSION":"5",
     "XPRA_UPDATE":""
+   }
+  ]
+ },
+ {
+  "table":"UCONHTTPSERVTEXT",
+  "data":
+  [
+   {
+    "ID":"YTAX_MUHTASAR_REPORT",
+    "VERSION":"A",
+    "LANG":"T",
+    "SHORTTEXT":"Muhtasar Raporu"
    }
   ]
  }

@@ -10,7 +10,7 @@
     "CREATED_BY":"SAP_CUSTOMER",
     "CREATED_ON":"+020261106135034",
     "MODIFIED_BY":"SAP_CUSTOMER",
-    "MODIFIED_ON":"+020261202131339",
+    "MODIFIED_ON":"+020261231145423",
     "BASE_ID":"",
     "MERGE_ID":"",
     "ABAP_LANGUAGE_VERSION":"5"
@@ -44,6 +44,13 @@
    {
     "PAGE_ID":"ZTAX_LP_REPORTS_PAGE",
     "VERSION":"A",
+    "ID":"LOG",
+    "PARENT_SECTION_ID":"",
+    "IDX":3
+   },
+   {
+    "PAGE_ID":"ZTAX_LP_REPORTS_PAGE",
+    "VERSION":"A",
     "ID":"REPORTS",
     "PARENT_SECTION_ID":"",
     "IDX":1
@@ -69,6 +76,14 @@
     "ID":"APPROVEKDV2",
     "TYPE":"AD",
     "IDX":2
+   },
+   {
+    "PAGE_ID":"ZTAX_LP_REPORTS_PAGE",
+    "VERSION":"A",
+    "SECTION_ID":"LOG",
+    "ID":"LOG",
+    "TYPE":"AD",
+    "IDX":1
    },
    {
     "PAGE_ID":"ZTAX_LP_REPORTS_PAGE",
@@ -135,6 +150,14 @@
    {
     "PAGE_ID":"ZTAX_LP_REPORTS_PAGE",
     "VERSION":"A",
+    "ID":"LOG",
+    "UIAD_ID":"YTAX_WSLOG_UI5R",
+    "TILE_ID":"YTAX_WSLOG_UI5R_AL",
+    "TILE_DISPLAY_FORMAT":"TI"
+   },
+   {
+    "PAGE_ID":"ZTAX_LP_REPORTS_PAGE",
+    "VERSION":"A",
     "ID":"MUHTASAR",
     "UIAD_ID":"YTAX_MUHTASRPOR_UI5R",
     "TILE_ID":"YTAX_MUHTASRPOR_UI5R_AL",
@@ -152,6 +175,13 @@
     "VERSION":"A",
     "ID":"APPROVE",
     "TITLE":"Onaylar"
+   },
+   {
+    "LANGU":"T",
+    "PAGE_ID":"ZTAX_LP_REPORTS_PAGE",
+    "VERSION":"A",
+    "ID":"LOG",
+    "TITLE":"Log"
    },
    {
     "LANGU":"T",
